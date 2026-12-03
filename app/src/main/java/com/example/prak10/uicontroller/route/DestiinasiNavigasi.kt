@@ -1,4 +1,4 @@
-package com.example.prak10.uicontroller.route
+package com.example.mydatasiswa.uicontroller.route
 
 interface DestinasiNavigasi {
     val route: String

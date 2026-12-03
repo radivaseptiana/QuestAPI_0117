@@ -1,4 +1,4 @@
-package com.example.prak10.viewmodel
+package com.example.mydatasiswa.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -12,15 +12,12 @@ import retrofit2.HttpException
 import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa> = listOf()) :
-        StatusUiSiswa
+    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
-class HomeViewModel(private val repositoryDataSiswa:
-                    RepositoryDataSiswa): ViewModel() {
-    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa
-        .Loading)
+class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa): ViewModel() {
+    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
     init{
@@ -31,13 +28,11 @@ class HomeViewModel(private val repositoryDataSiswa:
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
             listSiswa = try {
-                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa
-                    ())
-            } catch (e:IOException){
+                StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
+            }catch (e:IOException){
                 StatusUiSiswa.Error
-            } catch (e:HttpException){
-                StatusUiSiswa.Error
-            }  catch (e: Exception) {
+            }
+            catch (e:HttpException){
                 StatusUiSiswa.Error
             }
         }

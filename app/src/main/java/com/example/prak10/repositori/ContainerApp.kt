@@ -1,9 +1,8 @@
-package com.example.prak10.repositori
+package com.example.mydatasiswa.repositori
 
 import android.app.Application
 import com.example.mydatasiswa.apiservice.ServiceApiSiswa
-import com.jakewharton.retrofit2.converter.kotlinx.serialization
-.asConverterFactory
+import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -15,7 +14,7 @@ interface ContainerApp {
 }
 
 class DefaultContainerApp : ContainerApp{
-    private val baseurl = "http://10.0.2.2/umyTI/"
+    private val baseurl = "http://192.168.3.4/umyTI/"
 
 //    val logging = HttpLoggingInterceptor().apply {
 //        level = HttpLoggingInterceptor.Level.BODY

@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.prak10"
+    namespace = "com.example.mydatasiswa"
     compileSdk {
         version = release(37)
     }
@@ -41,6 +41,8 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+    implementation("androidx.compose.material:material-icons-core")
+    implementation("androidx.compose.material:material-icons-extended")
 
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.runtime.compose)

@@ -15,4 +15,12 @@ class DetailViewModel(savedStateHandle: SavedStateHandle,private val repositoryD
     init {
         getSatuSiswa()
     }
+
+    fun getSatuSiswa() {
+        viewModelscope.launch {
+            statusUIDetail = StatusUIDetail.Loading
+            statusUIDetail = try {
+                StatusUIDetail.Success(repositoryDataSiswa.getSatuSiswa(idSiswa))
+        }
+    }
 }
